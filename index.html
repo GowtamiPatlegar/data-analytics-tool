@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data Analytics Tool</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark">DA</span>
+        <div>
+          <strong>DataLens</strong>
+          <span>Analytics Workspace</span>
+        </div>
+      </div>
+
+      <nav class="nav-list" aria-label="Dashboard navigation">
+        <a href="#upload" class="active">Upload</a>
+        <a href="#stats">Statistics</a>
+        <a href="#chart">Charts</a>
+        <a href="#table">Data Table</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span>Rows loaded</span>
+        <strong id="sidebarRows">0</strong>
+      </div>
+    </aside>
+
+    <main class="dashboard">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">CSV Analytics Dashboard</p>
+          <h1>Explore uploaded data instantly</h1>
+        </div>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">
+          <span id="themeIcon">Moon</span>
+          <span id="themeLabel">Dark</span>
+        </button>
+      </header>
+
+      <section class="upload-panel" id="upload">
+        <div>
+          <h2>Upload CSV file</h2>
+          <p>Select a CSV file to preview rows, calculate numeric insights, sort, search, filter, chart, and export a report.</p>
+        </div>
+        <label class="upload-box" for="csvFile">
+          <input type="file" id="csvFile" accept=".csv,text/csv">
+          <span class="upload-icon">+</span>
+          <strong>Choose CSV</strong>
+          <small id="fileName">No file selected</small>
+        </label>
+      </section>
+
+      <div class="message error" id="errorBox" role="alert"></div>
+      <div class="loader" id="loader" aria-live="polite">
+        <span></span>
+        <p>Parsing your dataset...</p>
+      </div>
+
+      <section class="stats-grid" id="stats" aria-label="Analytics statistics">
+        <article class="stat-card">
+          <span>Total Rows</span>
+          <strong id="totalRows">0</strong>
+        </article>
+        <article class="stat-card">
+          <span>Total Columns</span>
+          <strong id="totalColumns">0</strong>
+        </article>
+        <article class="stat-card">
+          <span>Numeric Columns</span>
+          <strong id="numericColumns">0</strong>
+        </article>
+        <article class="stat-card">
+          <span>Visible Rows</span>
+          <strong id="visibleRows">0</strong>
+        </article>
+      </section>
+
+      <section class="controls-panel">
+        <div class="control-group">
+          <label for="searchInput">Search</label>
+          <input id="searchInput" type="search" placeholder="Search all columns">
+        </div>
+        <div class="control-group">
+          <label for="filterColumn">Filter column</label>
+          <select id="filterColumn">
+            <option value="">All columns</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label for="filterValue">Filter value</label>
+          <input id="filterValue" type="text" placeholder="Contains value">
+        </div>
+        <div class="control-group">
+          <label for="chartColumn">Chart column</label>
+          <select id="chartColumn">
+            <option value="">Select numeric column</option>
+          </select>
+        </div>
+        <button class="primary-btn" id="downloadReport" type="button">Download Report</button>
+      </section>
+
+      <section class="analytics-layout">
+        <article class="panel" id="chart">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Visualization</p>
+              <h2>Animated chart</h2>
+            </div>
+            <select id="chartType" aria-label="Chart type">
+              <option value="bar">Bar</option>
+              <option value="line">Line</option>
+              <option value="doughnut">Doughnut</option>
+            </select>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="dataChart"></canvas>
+            <div class="empty-state" id="chartEmpty">Upload CSV data with numeric columns to generate a chart.</div>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Numeric Summary</p>
+              <h2>Averages, minimums, maximums</h2>
+            </div>
+          </div>
+          <div class="summary-table-wrap">
+            <table class="summary-table">
+              <thead>
+                <tr>
+                  <th>Column</th>
+                  <th>Average</th>
+                  <th>Min</th>
+                  <th>Max</th>
+                </tr>
+              </thead>
+              <tbody id="summaryBody">
+                <tr>
+                  <td colspan="4">No numeric data available.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <section class="panel table-panel" id="table">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Dataset</p>
+            <h2>Data table</h2>
+          </div>
+          <span class="hint">Click headers to sort columns</span>
+        </div>
+        <div class="table-wrap">
+          <table id="dataTable">
+            <thead id="tableHead"></thead>
+            <tbody id="tableBody">
+              <tr>
+                <td class="empty-cell">Upload a CSV file to display data.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
